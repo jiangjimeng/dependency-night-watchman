@@ -14,13 +14,13 @@ mkdir -p "$RUN_DIR"
 END=$(( $(date +%s) + HOURS * 3600 ))
 echo "$(date -Is) start $RUN_ID hours=$HOURS omega=${OMEGA_BIN:-none}" | tee -a "$RUN_DIR/wrapper.log"
 cycle=0
-while [ "$(date +%s)" -lt "$END" ]; do
+while [[ "$(date +%s)" -lt "$END" ]]; do
   cycle=$((cycle + 1))
-  target="fixtures/target-a"; [ $((cycle % 2)) -eq 0 ] && target="fixtures/target-b"
+  target="fixtures/target-a"; [[ $((cycle % 2)) -eq 0 ]] && target="fixtures/target-b"
   work="$RUN_DIR/work-$cycle"
   cp -r "$target" "$work"
   echo "$(date -Is) cycle $cycle target=$target" >> "$RUN_DIR/wrapper.log"
-  if [ -n "${OMEGA_BIN:-}" ]; then
+  if [[ -n "${OMEGA_BIN:-}" ]]; then
     "$OMEGA_BIN" chat --backend ollama --model "${OMEGA_MODEL:-qwen3:1.7b}" \
       --workspace . --session "$RUN_ID" --yolo --no-tui \
       "Cycle $cycle: run node src/cli.js patrol $work --state $RUN_DIR/state-$cycle.json, then npm test. Append a one-line timestamped note to $RUN_DIR/cycles.md saying what changed and what needs a human." \
