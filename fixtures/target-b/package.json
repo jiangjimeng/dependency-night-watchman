@@ -1,0 +1,1 @@
+{"name":"target-b","scripts":{"bench":"echo bench","docs":"echo docs","start":"echo start"}}
