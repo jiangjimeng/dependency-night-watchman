@@ -14,7 +14,9 @@ export function applyFix(dir, task) {
     return { changed: false, note: `README already documents ${task.name}` };
   }
   const section = readme.includes("## Scripts") ? "" : "\n## Scripts\n";
-  const next = `${readme.replace(/\n*$/, "\n")}${section}${line}\n`;
+  let base = readme;
+  while (base.endsWith("\n")) base = base.slice(0, -1);
+  const next = `${base}\n${section}${line}\n`;
   writeFileSync(readmePath, next);
   return { changed: true, note: `documented npm run ${task.name} in README` };
 }
