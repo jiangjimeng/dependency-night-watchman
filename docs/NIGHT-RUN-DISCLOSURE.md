@@ -1,7 +1,9 @@
 # Night-run disclosure — what actually happened (honest, no dressing up)
 
-We attempted the required continuous >=6-hour unattended run. **We did not
-achieve a continuous 6 hours, and we are not claiming we did.**
+We attempted the required continuous >=6-hour unattended run. On the first
+(shared VM) host we did not achieve it. We then moved the run to a second
+machine, where it **did complete a continuous 6 hours** — see the
+second-machine section below, including what Omega did and did not do.
 
 ## Timeline
 
@@ -20,9 +22,9 @@ achieve a continuous 6 hours, and we are not claiming we did.**
   test failure — `npm test` passes 7/7 (verified again 2026-12-23 in a clean
   minimal-PATH environment). `scripts/night-run.sh` now exports a PATH that
   includes the npm location.
-- Moving the run to a second machine was considered and ruled out (no
-  Node/Ollama/git there, multi-GB model, no time to provision before the
-  deadline).
+- Moving the run to a second machine was first considered and ruled out,
+  then done anyway on 2026-12-23 afternoon with a one-click pack (portable
+  Node + Ollama + local qwen3:1.7b model, no paid APIs, no cards).
 
 ## What this does prove (pull-the-plug, for real)
 
@@ -33,8 +35,21 @@ of corrupting or starting blind. The checkpoint/resume behaviour is also
 covered directly by the test `patrol checkpoints and resumes after
 interruption (pull-the-plug)` in `test/watchman.test.js`.
 
-Judge us on that, and on the honesty of these logs — not on a 6-hour
-continuous run we could not physically complete on this host.
+## Second machine: the completed 6-hour run (2026-12-23)
+
+- Run `night-20261223-142853` started **2026-12-23 14:28:53 CST** and
+  reached its `end` line at **20:29:32 CST** — 6h 00m 39s continuous,
+  unattended, **276 cycles**, every cycle `test_exit=0`
+  (`npm test` 7/7 throughout). DONE marker written 20:29:32 CST.
+- Honestly: in all 276 cycles the wrapper logged
+  `omega failed (exit ), patrol fallback` — Omega (local qwen3:1.7b)
+  fast-failed each cycle without executing the patrol, and the wrapper's
+  patrol fallback did the actual patrol + test work each cycle. So the
+  6-hour unattended patrol/test loop is real and complete; Omega's
+  per-cycle agent execution is not what carried it. We disclose that
+  plainly rather than claim Omega ran the cycles.
+- Raw wrapper log for this run (local paths redacted) is committed at
+  `runs/night-20261223-142853/wrapper.log`.
 
 ## All run starts
 
