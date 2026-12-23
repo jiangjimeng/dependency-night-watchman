@@ -1,0 +1,1 @@
+2026-12-23T00:30:44.973Z Cycle 1: run node src/cli.js patrol runs/night-20261223-003041/work-1 --state runs/night-20261223-003041/state-1.json then npm test. Append a one-line timestamped note to runs/night-20261223-003041/cycles.md saying what changed and what needs a human.

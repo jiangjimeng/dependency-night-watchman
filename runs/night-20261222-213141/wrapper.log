@@ -1,0 +1,5 @@
+2026-12-22T21:31:41+00:00 preflight ok: omega=/home/hatch/workspace/contests/night-shift/tools/omega-cli/bin/omega ollama={"version":"0.40.25"}
+2026-12-22T21:31:41+00:00 start night-20261222-213141 hours=6 omega=/home/hatch/workspace/contests/night-shift/tools/omega-cli/bin/omega
+2026-12-22T21:31:41+00:00 cycle 1 target=fixtures/target-a
+2026-12-22T21:48:11+00:00 cycle 1 done test_exit=127
+2026-12-22T21:48:11+00:00 cycle 2 target=fixtures/target-b

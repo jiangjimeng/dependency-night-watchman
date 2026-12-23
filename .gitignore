@@ -1,4 +1,5 @@
 node_modules/
 *.log
+!runs/**/*.log
 runs/*/state.json.tmp-*
 .omega/

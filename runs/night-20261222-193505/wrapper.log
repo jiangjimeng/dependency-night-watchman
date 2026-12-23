@@ -1,0 +1,6 @@
+2026-12-22T19:35:05+00:00 preflight ok: omega=/home/hatch/workspace/contests/night-shift/tools/omega-cli/bin/omega ollama={"version":"0.40.25"}
+2026-12-22T19:35:05+00:00 start night-20261222-193505 hours=6 omega=/home/hatch/workspace/contests/night-shift/tools/omega-cli/bin/omega
+2026-12-22T19:35:05+00:00 cycle 1 target=fixtures/target-a
+2026-12-22T20:00:06+00:00 cycle 1 omega failed or timed out (exit 0), patrol fallback, backing off 60s to avoid a fast spin loop
+2026-12-22T20:01:06+00:00 cycle 1 done test_exit=127
+2026-12-22T20:01:06+00:00 cycle 2 target=fixtures/target-b

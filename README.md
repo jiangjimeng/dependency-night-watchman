@@ -40,6 +40,15 @@ repos plus the test suite, writing timestamped evidence to `runs/<runId>/`.
 With `OMEGA_BIN` set, each cycle is driven by an Omega agent turn on a
 local Ollama model. See `docs/NIGHT-RUN-PLAN.md`.
 
+
+## Night run — honest disclosure
+
+We attempted the continuous 6-hour unattended run; the host VM restarted
+roughly every 15 minutes and killed every attempt (44 starts, none reached
+6 hours). We do not claim otherwise. Full timeline, raw-log pointers, and
+what the repeated pull-the-plug restarts did prove:
+[docs/NIGHT-RUN-DISCLOSURE.md](docs/NIGHT-RUN-DISCLOSURE.md).
+
 ## SonarQube
 
 `sonar-project.properties` is in the repo root; setup steps are in
@@ -58,3 +67,5 @@ and kept the Tirion session logs as evidence. One file
 (5m48s for 3 lines, brace fixed by Muse). Exact provenance, session
 ids, and timings are in `BUILD-LOG.md` — nothing is dressed up. Agent
 night runs are via Omega on a local Ollama model. No paid APIs, no cards.
+- `npm run patrol`
+- `npm run report`

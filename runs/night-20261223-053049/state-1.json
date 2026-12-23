@@ -1,0 +1,40 @@
+{
+  "runId": "run-2026-12-23T05-36-35-514Z",
+  "startedAt": "2026-12-23T05:36:35.522Z",
+  "tasks": [
+    {
+      "id": "task-deploy",
+      "kind": "documented-but-missing",
+      "name": "deploy",
+      "risk": "high",
+      "action": "flag-for-human",
+      "status": "skipped",
+      "note": "needs human"
+    },
+    {
+      "id": "task-build",
+      "kind": "existing-but-undocumented",
+      "name": "build",
+      "risk": "low",
+      "action": "suggest-readme-fix",
+      "status": "done",
+      "note": "documented npm run build in README"
+    },
+    {
+      "id": "task-lint",
+      "kind": "existing-but-undocumented",
+      "name": "lint",
+      "risk": "low",
+      "action": "suggest-readme-fix",
+      "status": "done",
+      "note": "documented npm run lint in README"
+    }
+  ],
+  "log": [
+    "2026-12-23T05:36:35.522Z scout found 3 finding(s) in /home/hatch/workspace/contests/night-shift/project/runs/night-20261223-053049/work-1",
+    "2026-12-23T05:36:35.523Z task-deploy: skipped (needs human)",
+    "2026-12-23T05:36:35.524Z task-build: done (documented npm run build in README)",
+    "2026-12-23T05:36:35.525Z task-lint: done (documented npm run lint in README)",
+    "2026-12-23T05:36:35.526Z verify: high=1 low=0 ok=false"
+  ]
+}

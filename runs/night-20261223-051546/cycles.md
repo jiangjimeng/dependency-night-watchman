@@ -1,0 +1,1 @@
+Cycle 1: Run node command and npm test, then append note to cycles.md

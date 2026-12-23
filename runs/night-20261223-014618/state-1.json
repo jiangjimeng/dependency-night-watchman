@@ -1,0 +1,40 @@
+{
+  "runId": "run-2026-12-23T01-56-13-597Z",
+  "startedAt": "2026-12-23T01:56:13.602Z",
+  "tasks": [
+    {
+      "id": "task-start",
+      "kind": "documented-but-missing",
+      "name": "start",
+      "risk": "high",
+      "action": "flag-for-human",
+      "status": "skipped",
+      "note": "needs human"
+    },
+    {
+      "id": "task-patrol",
+      "kind": "existing-but-undocumented",
+      "name": "patrol",
+      "risk": "low",
+      "action": "suggest-readme-fix",
+      "status": "done",
+      "note": "documented npm run patrol in README"
+    },
+    {
+      "id": "task-report",
+      "kind": "existing-but-undocumented",
+      "name": "report",
+      "risk": "low",
+      "action": "suggest-readme-fix",
+      "status": "done",
+      "note": "documented npm run report in README"
+    }
+  ],
+  "log": [
+    "2026-12-23T01:56:13.602Z scout found 3 finding(s) in /home/hatch/workspace/contests/night-shift/project",
+    "2026-12-23T01:56:13.604Z task-start: skipped (needs human)",
+    "2026-12-23T01:56:13.605Z task-patrol: done (documented npm run patrol in README)",
+    "2026-12-23T01:56:13.606Z task-report: done (documented npm run report in README)",
+    "2026-12-23T01:56:13.606Z verify: high=1 low=0 ok=false"
+  ]
+}
